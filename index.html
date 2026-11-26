@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIM Sekolah Terpadu</title>
+<meta name="theme-color" content="#0b3d91">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head><body>
+<div id="login"><form class="lb" id="lf"><h1>Sistem Informasi &amp; Manajemen Sekolah Terpadu</h1><p>Masuk dengan email dan kata sandi dari admin sekolah.</p>
+<input id="le" type="email" placeholder="Email" autocomplete="username" required>
+<input id="lp" type="password" placeholder="Kata sandi" autocomplete="current-password" required>
+<div id="lmsg"></div><button type="submit">Masuk</button><a id="lforgot">Lupa kata sandi?</a></form></div>
+<div id="app"><nav id="nav"></nav><div style="flex:1;min-width:0"><div class="top"><button class="l" onclick="document.querySelector('#nav').classList.toggle('o')" style="color:#fff">☰ Menu</button><b id="tt">SIM Sekolah</b></div><main id="main">Memuat…</main></div></div>
+<div id="toast"></div>
+<script type="module" src="adapter.js"></script>
+</body></html>

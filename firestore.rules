@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function reg()     { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function role()    { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
+    function isAdmin() { return reg() && role() == 'admin'; }
+    function isStaff() { return reg() && (role() == 'admin' || role() == 'guru'); }
+
+    // Setiap orang boleh membaca dokumen akunnya sendiri (untuk cek pendaftaran)
+    match /users/{id} {
+      allow read: if request.auth != null && request.auth.uid == id;
+    }
+
+    // Nama tampilan: diubah oleh pemilik akun
+    match /profil/{id} {
+      allow write: if reg() && request.auth.uid == id;
+    }
+
+    match /{col}/{id} {
+      // Semua pengguna terdaftar boleh membaca (kecuali riwayat: hanya admin)
+      allow read: if reg() && col != 'log';
+      allow read: if isAdmin();
+      // Admin: tambah, ubah, HAPUS semua data
+      allow write: if isAdmin();
+      // Guru: tambah data milik sendiri pada menu yang diizinkan
+      allow create: if isStaff()
+        && col in ['rm','karya','nilai','guruwali','prestasi','masuk','keluar','sarpras','pinjam','dokumentasi']
+        && request.resource.data.owner == request.auth.uid;
+      // Guru: ubah hanya data miliknya (tidak boleh menghapus)
+      allow update: if isStaff()
+        && col in ['rm','karya','nilai','guruwali','prestasi','masuk','keluar','sarpras','pinjam','dokumentasi']
+        && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == resource.data.owner;
+      // Presensi, kunci nomor surat, riwayat, pemberitahuan: guru boleh mengisi
+      // (Jadwal, SK Sekolah, dan Piket hanya bisa diubah admin)
+      allow create, update: if isStaff() && col in ['presensi','kunci','log','notif','nilaikelas'];
+    }
+  }
+}
