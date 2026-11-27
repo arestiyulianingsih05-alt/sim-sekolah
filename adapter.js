@@ -79,7 +79,7 @@ function boot(u, me) {
   window.claude = { use: async n => ({ user: userA, db: dbA, downloads: dlA })[n] };
   $('#login').style.display = 'none';
   document.body.classList.add('in');
-  const s = document.createElement('script'); s.src = 'app.js?v=2'; document.body.appendChild(s);
+  const s = document.createElement('script'); s.src = 'app.js?v=3'; document.body.appendChild(s);
 }
 A.onAuthStateChanged(auth, async u => {
   if (!u) { document.body.classList.remove('in'); $('#login').style.display = 'flex'; return; }
