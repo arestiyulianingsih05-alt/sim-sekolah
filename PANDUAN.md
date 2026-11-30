@@ -1,4 +1,4 @@
-# SIM Sekolah Terpadu — Panduan Pemasangan (Firebase + Netlify)
+# Repository for School and Teaching (RST) — Panduan Pemasangan (Firebase + Netlify)
 
 Hasil akhir: aplikasi di alamat sendiri (mis. `https://simsekolah.netlify.app`), guru login dengan **email + kata sandi** dari sekolah, bisa dipasang di HP sebagai aplikasi, data tersimpan di Firebase.
 
@@ -67,6 +67,16 @@ Domain sendiri (mis. `sim.sekolah.sch.id`): Netlify → **Domain management → 
 - **Jadwal per Kelas** (admin): susun jadwal 3 rombel dalam tabel jam x hari; jam pelajaran Jumat diatur terpisah.
 - **Kalender & Jadwal (Berkas)** (admin): kalender pendidikan, jadwal piket, kebersihan, dan ujian cukup berupa link berkas (mis. PDF di Google Drive), tanpa input satu per satu.
 - **Perangkat Ajar**: per mapel, guru, dan kelas berisi link CP, TP - ATP, Road Map Materi, PROTA, PROMES, serta modul ajar per topik (tambah satu per satu atau banyak sekaligus).
+
+## 9c. Kehadiran, Agenda Guru, dan pergantian periode
+- **Kehadiran Siswa** memiliki *Riwayat kehadiran* per tanggal (siapa izin, alpa, sakit) dan *Tanggal tidak hadir per siswa*. Admin dapat menghapus riwayat satu tanggal atau seluruh kelas.
+- **Agenda Guru**: jurnal mengajar harian (tanggal, waktu, kelas, tujuan pembelajaran, kegiatan, tugas/PR, siswa tidak hadir yang dapat diisi otomatis dari data kehadiran).
+- **Ganti Semester / Tahun** (admin): memulai periode baru, menyalin jadwal dan perangkat ajar, serta menaikkan kelas siswa. Data lama tetap menjadi arsip.
+- PENTING: setelah memperbarui aplikasi, tempel ulang isi `firestore.rules` ke tab Rules Firestore lalu Publish.
+
+## 9d. Leger Nilai dan Pemantauan
+- **Leger Nilai**: gabungan nilai akhir semua mata pelajaran satu kelas (jumlah, rata-rata, peringkat, KKM berwarna merah), dapat diunduh sebagai Excel dan Word.
+- **Pemantauan** (kepala sekolah dan admin): kehadiran per kelas pada tanggal tertentu, guru yang belum mengisi agenda atau presensi, dan siswa dengan alpa berulang. Tidak ada perubahan aturan Firestore untuk fitur ini.
 
 ## 10. Merawat jangka panjang
 - **Backup**: menu *Backup & Riwayat* → unduh JSON setiap akhir semester; simpan di Google Drive/flashdisk.
